@@ -1,0 +1,10 @@
+{
+  "slowbuilding.configuration.title": "Slow Building",
+  "slowbuilding.configuration.section.slowbuilding.common.toml": "Gameplay",
+  "slowbuilding.configuration.section.slowbuilding.common.toml.title": "Slow Building",
+  "slowbuilding.configuration.holdTicks": "Hold Duration (ticks)",
+  "slowbuilding.configuration.holdTicks.tooltip": "How many ticks to hold right-click before placing (20 ticks = 1 second)",
+  "slowbuilding.configuration.slowPlaceBlocks": "Slow-Place Blocks",
+  "slowbuilding.configuration.slowPlaceBlocks.tooltip": "Block IDs that require holding to place (e.g. minecraft:dirt)",
+  "slowbuilding.configuration.slowPlaceBlocks.button": "Edit Block List"
+}

@@ -1,0 +1,53 @@
+# Slow Building
+
+A [NeoForge](https://neoforged.net/) mod for **Minecraft 1.21.1** that makes placing certain blocks deliberate: hold right-click, watch the progress bar, then the block is placed.
+
+Licensed under the [MIT License](LICENSE).
+
+Notice: This mod was made with AI. If you don't like AI, don't use it.
+
+## Features
+
+- **Hold to place** — Configured blocks cannot be placed instantly; you must hold right-click (main hand) until the bar fills.
+- **Progress bar** — A grey bar under the crosshair shows placement progress.
+- **Look-away cancel** — Turn your crosshair off the target block face and placement is cancelled (even if you keep holding right-click).
+- **Building sounds** — Scaffolding-style hit sounds while holding and a place sound when the block is set.
+- **Server-friendly** — On dedicated servers, the server config is authoritative and is synced to clients when they join.
+
+## Installation
+
+1. Install **NeoForge** for Minecraft 1.21.1.
+2. Download the latest `slowbuilding-*.jar` from this repository’s **Releases** page.
+3. Put the JAR in your `mods` folder (client and/or server).
+4. Launch the game. The config file is created on first run.
+
+## Configuration
+
+Use the in-game mod config screen (**Mods → Slow Building → Config**) or edit:
+
+`config/slowbuilding-common.toml`
+
+### Options
+
+| Option | Description | Default |
+| --- | --- | --- |
+| `holdTicks` | Ticks to hold right-click before placing (`20` ticks ≈ 1 second). Range: `1`–`100`. | `60` |
+| `slowPlaceBlocks` | Block IDs that use hold-to-place, in resource location form (e.g. `minecraft:dirt`). | `minecraft:scaffolding`, `minecraft:ladder` |
+
+### Example
+
+```toml
+holdTicks = 40
+slowPlaceBlocks = ["minecraft:dirt", "minecraft:cobblestone", "minecraft:oak_planks"]
+```
+
+## How it plays
+
+1. Hold a block from your `slowPlaceBlocks` list in your main hand.
+2. Look at the face where you want to place and **hold right-click**.
+3. Keep your crosshair on that same block face until the bar completes.
+4. The block is placed; release early or look away to cancel.
+
+## License
+
+This project is licensed under the MIT License — see [LICENSE](LICENSE).
