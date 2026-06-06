@@ -1,5 +1,6 @@
 package com.bluephantom.slowbuilding;
 
+import com.bluephantom.slowbuilding.config.BlockHoldTicks;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.item.BlockItem;
@@ -7,7 +8,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.phys.BlockHitResult;
 
-import java.util.List;
+import java.util.Map;
 
 public final class SlowPlaceBlocks {
 
@@ -17,15 +18,15 @@ public final class SlowPlaceBlocks {
         return BuiltInRegistries.BLOCK.getKey(block).toString();
     }
 
-    public static boolean isSlowPlaceBlock(BlockItem blockItem, List<? extends String> slowPlaceBlockIds) {
-        return slowPlaceBlockIds.contains(getBlockId(blockItem.getBlock()));
+    public static boolean isSlowPlaceBlock(BlockItem blockItem, Map<String, Integer> blockHoldTicks) {
+        return blockHoldTicks.containsKey(getBlockId(blockItem.getBlock()));
     }
 
     public static boolean isSlowPlaceAttempt(
         InteractionHand hand,
         ItemStack stack,
         BlockHitResult hitResult,
-        List<? extends String> slowPlaceBlockIds
+        Map<String, Integer> blockHoldTicks
     ) {
         if (hand != InteractionHand.MAIN_HAND) {
             return false;
@@ -36,6 +37,11 @@ public final class SlowPlaceBlocks {
         if (hitResult.getType() != BlockHitResult.Type.BLOCK) {
             return false;
         }
-        return isSlowPlaceBlock(blockItem, slowPlaceBlockIds);
+        return isSlowPlaceBlock(blockItem, blockHoldTicks);
+    }
+
+    public static int getHoldTicks(BlockItem blockItem, Map<String, Integer> blockHoldTicks) {
+        Integer holdTicks = BlockHoldTicks.getHoldTicks(blockItem, blockHoldTicks);
+        return holdTicks == null ? 0 : holdTicks;
     }
 }

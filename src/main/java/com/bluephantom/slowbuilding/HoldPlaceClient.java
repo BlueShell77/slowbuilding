@@ -15,12 +15,12 @@ import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import net.neoforged.neoforge.network.PacketDistributor;
 
-import java.util.List;
+import java.util.Map;
 
 @EventBusSubscriber(modid = SlowBuildingMod.MODID, value = Dist.CLIENT)
 public final class HoldPlaceClient {
 
-    private static List<String> syncedSlowPlaceBlocks = List.of();
+    private static Map<String, Integer> syncedBlockHoldTicks = Map.of();
 
     private static boolean activeHold;
     private static int serverTicksHeld;
@@ -31,12 +31,7 @@ public final class HoldPlaceClient {
     private HoldPlaceClient() {}
 
     public static void applySync(SyncSlowPlaceConfigPayload payload) {
-        syncedSlowPlaceBlocks = List.copyOf(payload.slowPlaceBlocks());
-        applyLocalHoldTicks(payload.holdTicks());
-    }
-
-    public static void applyLocalHoldTicks(int holdTicks) {
-        serverHoldTicks = Math.max(1, holdTicks);
+        syncedBlockHoldTicks = Map.copyOf(payload.blockHoldTicks());
     }
 
     public static void applyHoldProgress(HoldProgressPayload payload) {
@@ -73,7 +68,7 @@ public final class HoldPlaceClient {
             event.getHand(),
             event.getItemStack(),
             event.getHitVec(),
-            syncedSlowPlaceBlocks
+            syncedBlockHoldTicks
         )) {
             return;
         }
@@ -139,6 +134,6 @@ public final class HoldPlaceClient {
         holdTarget = null;
         suppressAttackIndicatorUntilRelease = false;
         VanillaAttackIndicatorGuard.restore();
-        syncedSlowPlaceBlocks = List.of();
+        syncedBlockHoldTicks = Map.of();
     }
 }

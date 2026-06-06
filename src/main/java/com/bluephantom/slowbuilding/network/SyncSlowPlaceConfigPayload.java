@@ -7,10 +7,10 @@ import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.resources.ResourceLocation;
 
-import java.util.ArrayList;
-import java.util.List;
+import java.util.LinkedHashMap;
+import java.util.Map;
 
-public record SyncSlowPlaceConfigPayload(List<String> slowPlaceBlocks, int holdTicks) implements CustomPacketPayload {
+public record SyncSlowPlaceConfigPayload(Map<String, Integer> blockHoldTicks) implements CustomPacketPayload {
 
     public static final Type<SyncSlowPlaceConfigPayload> TYPE = new Type<>(
         ResourceLocation.fromNamespaceAndPath(SlowBuildingMod.MODID, "sync_config")
@@ -18,27 +18,24 @@ public record SyncSlowPlaceConfigPayload(List<String> slowPlaceBlocks, int holdT
 
     public static final StreamCodec<RegistryFriendlyByteBuf, SyncSlowPlaceConfigPayload> STREAM_CODEC = StreamCodec.of(
         (buf, payload) -> {
-            buf.writeVarInt(payload.slowPlaceBlocks().size());
-            for (String blockId : payload.slowPlaceBlocks()) {
-                buf.writeUtf(blockId);
+            buf.writeVarInt(payload.blockHoldTicks().size());
+            for (Map.Entry<String, Integer> entry : payload.blockHoldTicks().entrySet()) {
+                buf.writeUtf(entry.getKey());
+                buf.writeVarInt(entry.getValue());
             }
-            buf.writeVarInt(payload.holdTicks());
         },
         buf -> {
             int count = buf.readVarInt();
-            List<String> blocks = new ArrayList<>(count);
+            Map<String, Integer> blockHoldTicks = new LinkedHashMap<>(count);
             for (int i = 0; i < count; i++) {
-                blocks.add(buf.readUtf());
+                blockHoldTicks.put(buf.readUtf(), buf.readVarInt());
             }
-            return new SyncSlowPlaceConfigPayload(blocks, buf.readVarInt());
+            return new SyncSlowPlaceConfigPayload(Map.copyOf(blockHoldTicks));
         }
     );
 
     public static SyncSlowPlaceConfigPayload fromServerConfig() {
-        return new SyncSlowPlaceConfigPayload(
-            List.copyOf(SlowBuildingConfig.SLOW_PLACE_BLOCKS.get()),
-            SlowBuildingConfig.HOLD_TICKS.get()
-        );
+        return new SyncSlowPlaceConfigPayload(SlowBuildingConfig.getBlockHoldTicks());
     }
 
     @Override

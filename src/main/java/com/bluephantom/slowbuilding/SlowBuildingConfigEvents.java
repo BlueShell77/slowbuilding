@@ -1,6 +1,7 @@
 package com.bluephantom.slowbuilding;
 
 import com.bluephantom.slowbuilding.config.SlowBuildingConfig;
+import com.bluephantom.slowbuilding.network.SyncSlowPlaceConfigPayload;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.config.ModConfig;
@@ -27,7 +28,7 @@ public final class SlowBuildingConfigEvents {
         ConfigSync.broadcastToAllPlayers();
 
         if (FMLEnvironment.dist.isClient()) {
-            HoldPlaceClient.applyLocalHoldTicks(SlowBuildingConfig.HOLD_TICKS.get());
+            HoldPlaceClient.applySync(SyncSlowPlaceConfigPayload.fromServerConfig());
         }
     }
 }

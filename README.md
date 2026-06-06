@@ -31,19 +31,24 @@ Use the in-game mod config screen (**Mods → Slow Building → Config**) or edi
 
 | Option | Description | Default |
 | --- | --- | --- |
-| `holdTicks` | Ticks to hold right-click before placing (`20` ticks ≈ 1 second). Range: `1`–`100`. | `60` |
-| `slowPlaceBlocks` | Block IDs that use hold-to-place, in resource location form (e.g. `minecraft:dirt`). | `minecraft:scaffolding`, `minecraft:ladder` |
+| `blockHoldTicks` | Blocks that use hold-to-place, each with its own duration. Format: `namespace:block_id=ticks` (`20` ticks ≈ 1 second, range `1`–`100`). | `minecraft:scaffolding=60`, `minecraft:ladder=20` |
 
 ### Example
 
 ```toml
-holdTicks = 40
-slowPlaceBlocks = ["minecraft:dirt", "minecraft:cobblestone", "minecraft:oak_planks"]
+blockHoldTicks = [
+    "minecraft:scaffolding=60",
+    "minecraft:ladder=20",
+    "minecraft:dirt=40",
+    "minecraft:cobblestone=80"
+]
 ```
+
+Scaffolding takes 3 seconds, ladders 1 second, dirt 2 seconds, and cobblestone 4 seconds.
 
 ## How it plays
 
-1. Hold a block from your `slowPlaceBlocks` list in your main hand.
+1. Hold a configured block in your main hand.
 2. Look at the face where you want to place and **hold right-click**.
 3. Keep your crosshair on that same block face until the bar completes.
 4. The block is placed; release early or look away to cancel.

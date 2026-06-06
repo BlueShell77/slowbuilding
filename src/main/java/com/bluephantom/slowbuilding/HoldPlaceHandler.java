@@ -45,17 +45,27 @@ public final class HoldPlaceHandler {
         if (event.getLevel().isClientSide()) {
             return;
         }
+        Map<String, Integer> blockHoldTicks = SlowBuildingConfig.getBlockHoldTicks();
         if (!SlowPlaceBlocks.isSlowPlaceAttempt(
             event.getHand(),
             event.getItemStack(),
             event.getHitVec(),
-            SlowBuildingConfig.SLOW_PLACE_BLOCKS.get()
+            blockHoldTicks
         )) {
             return;
         }
 
         Player player = event.getEntity();
         if (player.isSpectator() || !(player instanceof ServerPlayer serverPlayer)) {
+            return;
+        }
+
+        ItemStack stack = event.getItemStack();
+        if (!(stack.getItem() instanceof BlockItem blockItem)) {
+            return;
+        }
+        int holdTicksRequired = SlowPlaceBlocks.getHoldTicks(blockItem, blockHoldTicks);
+        if (holdTicksRequired <= 0) {
             return;
         }
 
@@ -66,7 +76,6 @@ public final class HoldPlaceHandler {
         }
 
         event.setCanceled(true);
-        int holdTicksRequired = SlowBuildingConfig.HOLD_TICKS.get();
         holdStates.put(uuid, new HoldState(
             event.getLevel().getGameTime(),
             event.getHitVec(),
@@ -154,7 +163,7 @@ public final class HoldPlaceHandler {
         if (!(stack.getItem() instanceof BlockItem blockItem)) {
             return false;
         }
-        if (!SlowPlaceBlocks.isSlowPlaceBlock(blockItem, SlowBuildingConfig.SLOW_PLACE_BLOCKS.get())) {
+        if (!SlowPlaceBlocks.isSlowPlaceBlock(blockItem, SlowBuildingConfig.getBlockHoldTicks())) {
             return false;
         }
         if (player.distanceToSqr(state.hitResult().getLocation()) > MAX_HOLD_DISTANCE_SQR) {
